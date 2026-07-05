@@ -101,6 +101,16 @@ Use bare `/no-mistakes` to validate existing committed work.
 Use `/no-mistakes <task>` to have the agent first do the task, commit only that task's changes on a feature branch, then run the pipeline with the task text as `--intent`.
 In both modes, it resolves low-risk findings on its own and stops to relay anything that needs your decision.
 
+### Lavish understanding preflight
+
+The skill also asks the active agent to run a Lavish understanding preflight before the expensive part of either mode.
+In task-first mode the preflight happens before coding; in validate-only mode it happens over the committed diff before `no-mistakes axi run`.
+The agent creates a stable artifact at `.lavish/no-mistakes-understanding.html` with `npx -y lavish-axi`, then polls it for your feedback.
+The artifact teaches the change back to you - problem and value, module boundaries, interactions, data shapes where relevant, alternatives and tradeoffs, risks and complexity load, and open questions - and ends in an explicit decision: `proceed`, `reshape`, `spike-only`, or `revert/save-point`.
+Only `proceed` starts the coding or the pipeline run; any other decision means the agent reshapes the change, preserves it as a spike, or returns to an earlier save point first.
+This preflight is agent-owned: it is a collaborative review surface between you and the agent, not persisted daemon state.
+Raw `git push no-mistakes` and the daemon's pipeline semantics are unchanged.
+
 `no-mistakes init` installs that skill at user level: `~/.claude/skills/no-mistakes/SKILL.md` for Claude Code and `~/.agents/skills/no-mistakes/SKILL.md` for Codex, OpenCode, Rovo Dev, and Pi.
 One install makes the skill available to every supported agent in every repo, without committing tool-generated files to any repo.
 If your home directory consolidates `.claude` and `.agents` with symlinks, `init` follows the links and keeps the skill reachable from both logical paths.

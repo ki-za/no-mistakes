@@ -43,6 +43,40 @@ task along with the command:
 Everything below - preconditions, intent, the validate-and-decide loop - applies
 the same way once the work is committed on a feature branch.
 
+## Lavish understanding preflight
+
+Before the expensive part of either mode, align with the user through a Lavish
+understanding artifact. This preflight is **agent-owned**: you run it yourself.
+It is not a daemon gate or pipeline step, and normal `no-mistakes axi`
+behavior is unchanged.
+
+- **Task-first**: run the preflight **before coding** - after inspecting repo
+  state and the relevant architecture, before you change anything.
+- **Validate-only**: the change is already committed; run the preflight over
+  the committed diff **before `no-mistakes axi run`**.
+
+Create a stable artifact at `.lavish/no-mistakes-understanding.html` that
+teaches the change back to the user: the problem and value path, changed or
+expected module boundaries, how the pieces interact, data shapes and
+transformations where relevant, alternatives and tradeoffs, risks and
+complexity/working-memory load, your open questions, and an explicit decision
+choice: `proceed`, `reshape`, `spike-only`, or `revert/save-point`.
+
+Open it for review, then poll for feedback:
+
+```sh
+npx -y lavish-axi .lavish/no-mistakes-understanding.html
+npx -y lavish-axi poll .lavish/no-mistakes-understanding.html
+```
+
+Revise the artifact and your plan after each round of feedback. Move forward
+only on an explicit or clearly implied `proceed`: in task-first mode that
+means implement, commit on a feature branch, then validate; in validate-only
+mode it means start `no-mistakes axi run --intent "..."`. Any other
+decision - `reshape`, `spike-only`, or `revert/save-point` - means do
+**not** start the pipeline yet: reshape or amend the change, preserve the
+learning as a spike, or return to the earlier save point first.
+
 ## Before you start
 
 - The work you want validated must be **committed** on a branch. The gate

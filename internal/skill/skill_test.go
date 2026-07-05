@@ -51,6 +51,33 @@ func TestBodyDocumentsTaskFirstFlow(t *testing.T) {
 	}
 }
 
+// TestMarkdownIncludesLavishUnderstandingPreflight protects the agent-owned
+// Lavish preflight workflow installed by `no-mistakes init`: before coding
+// task-first work or starting a validate-only run, the agent aligns with the
+// user through a Lavish understanding artifact. These phrases are
+// load-bearing; removing them silently drops the workflow from the skill.
+func TestMarkdownIncludesLavishUnderstandingPreflight(t *testing.T) {
+	md := Markdown()
+	for _, want := range []string{
+		"## Lavish understanding preflight",
+		"agent-owned",
+		"not a daemon gate or pipeline step",
+		"before coding",
+		"before `no-mistakes axi run`",
+		".lavish/no-mistakes-understanding.html",
+		"npx -y lavish-axi .lavish/no-mistakes-understanding.html",
+		"npx -y lavish-axi poll .lavish/no-mistakes-understanding.html",
+		"`proceed`",
+		"`reshape`",
+		"`spike-only`",
+		"`revert/save-point`",
+	} {
+		if !strings.Contains(md, want) {
+			t.Errorf("body should document the Lavish understanding preflight: missing %q", want)
+		}
+	}
+}
+
 func TestBodyDocumentsAxiGateGuidance(t *testing.T) {
 	md := Markdown()
 	for _, want := range []string{

@@ -72,6 +72,7 @@ When only another branch has an active run, that run appears as `other_branch_ac
 ## no-mistakes axi run
 
 Start or reattach to validation for the current branch, blocking until the first approval gate, CI-ready decision point, or final outcome.
+Agents using the `/no-mistakes` workflow should complete the Lavish understanding preflight before starting validate-only work with `axi run`.
 An active run on another branch does not block starting validation for the current branch.
 
 ```sh

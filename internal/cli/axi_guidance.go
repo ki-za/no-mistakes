@@ -13,3 +13,5 @@ package cli
 // agent-driving guidance as a multi-surface contract, and
 // TestStaleMonitorGuidance_SyncedAcrossSurfaces keeps the three in sync.
 const staleMonitorGuidance = "If this PR later falls behind the default branch or hits a merge conflict, the CI monitor rebases onto the base, resolves it, and re-pushes the branch automatically - run no command and never hand-rebase. Only when that monitor is no longer running (PR closed, run aborted, idle-timeout, or auto-fix exhausted) recover with `no-mistakes rerun`."
+
+const lavishPreflightGuidance = "Lavish understanding preflight: this is agent-owned; before coding or before `no-mistakes axi run`, create `.lavish/no-mistakes-understanding.html` with `npx -y lavish-axi`, include proceed/reshape/spike-only/revert/save-point choices, poll for feedback, and start expensive work only after proceed."

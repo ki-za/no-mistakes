@@ -81,6 +81,41 @@ func TestStaleMonitorGuidance_InChecksPassedOutput(t *testing.T) {
 	}
 }
 
+// canonicalLavishPreflightPhrases are the load-bearing claims of the
+// agent-owned Lavish understanding preflight: the active agent aligns with the
+// user through a stable Lavish artifact before coding (task-first) or before
+// starting a validate-only run, and only a proceed decision starts the
+// expensive work. The same load-bearing phrases must also reach live axi help
+// so an agent driving from point-of-use output does not skip the preflight.
+var canonicalLavishPreflightPhrases = []string{
+	"Lavish understanding preflight",
+	"agent-owned",
+	"before coding",
+	".lavish/no-mistakes-understanding.html",
+	"npx -y lavish-axi",
+	"spike-only",
+	"revert/save-point",
+}
+
+// TestLavishPreflightGuidance_SyncedAcrossSurfaces keeps the agent-owned
+// Lavish preflight workflow in sync between the installed skill, the published
+// agents guide, and live axi guidance, so no surface silently drops or diverges
+// from the workflow.
+func TestLavishPreflightGuidance_SyncedAcrossSurfaces(t *testing.T) {
+	surfaces := map[string]string{
+		"skill body":      skill.Markdown(),
+		"agents guide":    readAgentsGuide(t),
+		"axi help string": lavishPreflightGuidance,
+	}
+	for name, content := range surfaces {
+		for _, phrase := range canonicalLavishPreflightPhrases {
+			if !strings.Contains(content, phrase) {
+				t.Errorf("%s is missing the canonical Lavish preflight phrase %q", name, phrase)
+			}
+		}
+	}
+}
+
 func readAgentsGuide(t *testing.T) string {
 	t.Helper()
 	// internal/cli -> repo root is two levels up.
