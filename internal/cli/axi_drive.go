@@ -68,6 +68,8 @@ func newAxiRunCmd() *cobra.Command {
 			"prints it. With --yes it auto-resolves every gate (fixing actionable\n" +
 			"findings - including ask-user findings, with no escalation - then\n" +
 			"accepting the result) until a decision point or outcome.\n\n" +
+			"Before starting validate-only work, complete this preflight:\n" +
+			lavishPreflightGuidance + "\n\n" +
 			"--intent is required when starting a new run: pass what the user set out\n" +
 			"to accomplish (the goal behind the change, not a description of the diff)\n" +
 			"so no-mistakes uses it directly instead of inferring it from transcripts.",

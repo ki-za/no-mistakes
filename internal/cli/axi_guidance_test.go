@@ -85,8 +85,8 @@ func TestStaleMonitorGuidance_InChecksPassedOutput(t *testing.T) {
 // agent-owned Lavish understanding preflight: the active agent aligns with the
 // user through a stable Lavish artifact before coding (task-first) or before
 // starting a validate-only run, and only a proceed decision starts the
-// expensive work. This slice intentionally covers the skill body and the
-// published agents guide only - live axi strings do not carry the preflight.
+// expensive work. The same load-bearing phrases must also reach live axi help
+// so an agent driving from point-of-use output does not skip the preflight.
 var canonicalLavishPreflightPhrases = []string{
 	"Lavish understanding preflight",
 	"agent-owned",
@@ -97,14 +97,15 @@ var canonicalLavishPreflightPhrases = []string{
 	"revert/save-point",
 }
 
-// TestLavishPreflightGuidance_SyncedAcrossSkillAndDocs keeps the agent-owned
-// Lavish preflight workflow in sync between the installed skill and the
-// published agents guide, so neither surface silently drops or diverges from
-// the workflow.
-func TestLavishPreflightGuidance_SyncedAcrossSkillAndDocs(t *testing.T) {
+// TestLavishPreflightGuidance_SyncedAcrossSurfaces keeps the agent-owned
+// Lavish preflight workflow in sync between the installed skill, the published
+// agents guide, and live axi guidance, so no surface silently drops or diverges
+// from the workflow.
+func TestLavishPreflightGuidance_SyncedAcrossSurfaces(t *testing.T) {
 	surfaces := map[string]string{
-		"skill body":   skill.Markdown(),
-		"agents guide": readAgentsGuide(t),
+		"skill body":      skill.Markdown(),
+		"agents guide":    readAgentsGuide(t),
+		"axi help string": lavishPreflightGuidance,
 	}
 	for name, content := range surfaces {
 		for _, phrase := range canonicalLavishPreflightPhrases {
